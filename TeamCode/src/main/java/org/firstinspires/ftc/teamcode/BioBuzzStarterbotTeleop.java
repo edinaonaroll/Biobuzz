@@ -42,7 +42,7 @@ public class BioBuzzStarterbotTeleop extends OpMode {
 
     private CRServo leftIntakeServo = null;
     private CRServo rightIntakeServo = null;
-    private CRServo windmillServo = null;
+ //   private CRServo windmillServo = null;
 
     /*
      * These two variables are used to control the velocity of the launcher motor.
@@ -86,11 +86,11 @@ public class BioBuzzStarterbotTeleop extends OpMode {
         rightDrive = hardwareMap.get(DcMotor.class, "right_drive");
         intake = hardwareMap.get(DcMotor.class, "intake");
         launcher = hardwareMap.get(DcMotorEx.class, "launcher");
-        windmillServo = hardwareMap.get(CRServo.class, "windmill");
+//        windmillServo = hardwareMap.get(CRServo.class, "windmill");
         leftIntakeServo = hardwareMap.get(CRServo.class, "left_intake_servo");
         rightIntakeServo = hardwareMap.get(CRServo.class, "right_intake_servo");
 
-        noodlemotor = hardwareMap.get(DcMotor.class, "noodle_motor");
+        noodlemotor = hardwareMap.get(DcMotor.class, "windmill");
         noodlemotor.setDirection(DcMotor.Direction.FORWARD);
         noodlemotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);  // hold position when power is 0
         noodlemotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
@@ -131,14 +131,14 @@ public class BioBuzzStarterbotTeleop extends OpMode {
          */
         leftIntakeServo.setPower(0);
         rightIntakeServo.setPower(0);
-        windmillServo.setPower(0);
+//        windmillServo.setPower(0);
 
         /*
          * Much like our drivetrain motors, we set the right intake servo to reverse so that both
          * servos work to pull elements into the intake.
          */
         rightIntakeServo.setDirection(DcMotorSimple.Direction.REVERSE);
-        windmillServo.setDirection(DcMotorSimple.Direction.REVERSE);
+ //       windmillServo.setDirection(DcMotorSimple.Direction.REVERSE);
 
         /*
          * Tell the driver that initialization is complete.
@@ -212,6 +212,11 @@ public class BioBuzzStarterbotTeleop extends OpMode {
          */
         telemetry.addData("Motors", "left (%.2f), right (%.2f)", leftPower, rightPower);
         telemetry.addLine();
+
+        // TEMPORARY noodle motor test - remove when done
+        if (gamepad1.a) {
+            noodlemotor.setPower(1);
+        }
 
     }
 
