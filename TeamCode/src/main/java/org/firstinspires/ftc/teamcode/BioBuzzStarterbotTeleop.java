@@ -44,7 +44,7 @@ public class BioBuzzStarterbotTeleop extends OpMode {
     private CRServo rightIntakeServo = null;
  //   private CRServo windmillServo = null;
 
-    private CRServo turretServo = null;
+ //   private CRServo turretServo = null;
 
     /*
      * These two variables are used to control the velocity of the launcher motor.
@@ -97,7 +97,7 @@ public class BioBuzzStarterbotTeleop extends OpMode {
         noodlemotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);  // hold position when power is 0
         noodlemotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
-        turretServo = hardwareMap.get(CRServo.class, "turret");
+//        turretServo = hardwareMap.get(CRServo.class, "turret");
 
 
         /*
@@ -135,7 +135,7 @@ public class BioBuzzStarterbotTeleop extends OpMode {
          */
         leftIntakeServo.setPower(0);
         rightIntakeServo.setPower(0);
-        turretServo.setPower(0);
+//        turretServo.setPower(0);
 //        windmillServo.setPower(0);
 
         /*
