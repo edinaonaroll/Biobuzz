@@ -44,6 +44,8 @@ public class BioBuzzStarterbotTeleop extends OpMode {
     private CRServo rightIntakeServo = null;
  //   private CRServo windmillServo = null;
 
+    private CRServo turretServo = null;
+
     /*
      * These two variables are used to control the velocity of the launcher motor.
      * They are both in encoder ticks per second. The motors we use in the FIRST Tech Challenge
@@ -54,11 +56,11 @@ public class BioBuzzStarterbotTeleop extends OpMode {
      * in the launch() function to only run the windmill servo when the motor is spinning fast
      * enough to make a successful throw.
      */
-    public final int LAUNCHER_TARGET_VELOCITY = 1530;
-    public final int LAUNCHER_MIN_VELOCITY = 1510;
+    public final int LAUNCHER_TARGET_VELOCITY = 1450;
+    public final int LAUNCHER_MIN_VELOCITY = 1430;
 
-    public final int LAUNCHER_TARGET_NECTAR_VELOCITY = 1530;
-    public final int LAUNCHER_MIN_NECTAR_VELOCITY = 1510;
+    public final int LAUNCHER_TARGET_NECTAR_VELOCITY = 1450;
+    public final int LAUNCHER_MIN_NECTAR_VELOCITY = 1430;
 
     /*
      * These two variables store the power we need to apply to the motors. In other cases, we may
@@ -94,6 +96,8 @@ public class BioBuzzStarterbotTeleop extends OpMode {
         noodlemotor.setDirection(DcMotor.Direction.FORWARD);
         noodlemotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);  // hold position when power is 0
         noodlemotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
+        turretServo = hardwareMap.get(CRServo.class, "turret");
 
 
         /*
@@ -131,6 +135,7 @@ public class BioBuzzStarterbotTeleop extends OpMode {
          */
         leftIntakeServo.setPower(0);
         rightIntakeServo.setPower(0);
+        turretServo.setPower(0);
 //        windmillServo.setPower(0);
 
         /*
@@ -188,7 +193,7 @@ public class BioBuzzStarterbotTeleop extends OpMode {
          * allow us to avoid setting the same motors/servos power more than once per loop. That can
          * create erratic behavior.
          */
-        intakePower = gamepad1.right_trigger - gamepad1.left_trigger;
+        intakePower = gamepad1.left_trigger - gamepad1.right_trigger;
 
         /*
          * The launch() function handles setting motor velocity, and running the windmill servo
