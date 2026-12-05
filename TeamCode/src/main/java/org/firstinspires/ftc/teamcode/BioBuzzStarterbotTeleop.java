@@ -38,6 +38,8 @@ public class BioBuzzStarterbotTeleop extends OpMode {
     private DcMotor rightDrive = null;
     private DcMotorEx launcher = null;
     private DcMotor intake = null;
+    private DcMotor noodlemotor = null;   //  Used to control the arm (or intake, lift, etc.)
+
     private CRServo leftIntakeServo = null;
     private CRServo rightIntakeServo = null;
     private CRServo windmillServo = null;
@@ -87,6 +89,12 @@ public class BioBuzzStarterbotTeleop extends OpMode {
         windmillServo = hardwareMap.get(CRServo.class, "windmill");
         leftIntakeServo = hardwareMap.get(CRServo.class, "left_intake_servo");
         rightIntakeServo = hardwareMap.get(CRServo.class, "right_intake_servo");
+
+        noodlemotor = hardwareMap.get(DcMotor.class, "noodle_motor");
+        noodlemotor.setDirection(DcMotor.Direction.FORWARD);
+        noodlemotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);  // hold position when power is 0
+        noodlemotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
 
         /*
          * To drive forward, most robots need the motor on one side to be reversed,
@@ -251,14 +259,14 @@ public class BioBuzzStarterbotTeleop extends OpMode {
          * inside the hopper.
          */
         if (gamepad1.right_bumper && launcher.getVelocity() > LAUNCHER_MIN_VELOCITY) {
-            windmillServo.setPower(1);
+            noodlemotor.setPower(1);
             intakePower += 0.5;
         }
         else if (gamepad1.left_bumper && launcher.getVelocity() > LAUNCHER_MIN_NECTAR_VELOCITY) {
-            windmillServo.setPower(1);
+            noodlemotor.setPower(1);
             intakePower += 0.5;
         } else {
-            windmillServo.setPower(0);
+            noodlemotor.setPower(0);
         }
     }
 
