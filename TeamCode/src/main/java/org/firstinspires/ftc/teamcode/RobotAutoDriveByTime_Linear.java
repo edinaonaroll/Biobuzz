@@ -56,7 +56,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
  * Remove or comment out the @Disabled line to add this OpMode to the Driver Station OpMode list
  */
 
-@Autonomous(name="Auto Drive On A Roll", group="Robot")
+@Autonomous(name="Auto Drive On A Roll2", group="Robot")
 //@Disabled
 public class RobotAutoDriveByTime_Linear extends LinearOpMode {
 
@@ -64,7 +64,7 @@ public class RobotAutoDriveByTime_Linear extends LinearOpMode {
     private DcMotor         leftDrive   = null;
     private DcMotor         rightDrive  = null;
     private DcMotorEx launcher = null;
-    private CRServo windmillServo = null;
+    private DcMotor noodlemotor = null;
     private ElapsedTime     runtime = new ElapsedTime();
 
 
@@ -82,7 +82,14 @@ public class RobotAutoDriveByTime_Linear extends LinearOpMode {
         leftDrive  = hardwareMap.get(DcMotor.class, "left_drive");
         rightDrive = hardwareMap.get(DcMotor.class, "right_drive");
         launcher = hardwareMap.get(DcMotorEx.class, "launcher");
-        windmillServo = hardwareMap.get(CRServo.class, "windmill");
+        noodlemotor = hardwareMap.get(DcMotor.class, "windmill");
+
+
+//        noodlemotor = hardwareMap.get(DcMotor.class, "windmill");
+        noodlemotor.setDirection(DcMotor.Direction.FORWARD);
+        noodlemotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);  // hold position when power is 0
+        noodlemotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
 
         // To drive forward, most robots need the motor on one side to be reversed, because the axles point in opposite directions.
         // When run, this OpMode should start both motors driving forward. So adjust these two lines based on your first test drive.
@@ -103,7 +110,7 @@ public class RobotAutoDriveByTime_Linear extends LinearOpMode {
             launcher.setVelocity(LAUNCHER_TARGET_VELOCITY);
 
             if (launcher.getVelocity() > LAUNCHER_MIN_VELOCITY) {
-                windmillServo.setPower(-1);
+                noodlemotor.setPower(1);
             }
         }
 
