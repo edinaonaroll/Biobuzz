@@ -38,9 +38,13 @@ public class BioBuzzStarterbotTeleop extends OpMode {
     private DcMotor rightDrive = null;
     private DcMotorEx launcher = null;
     private DcMotor intake = null;
+    private DcMotor noodlemotor = null;   //  Used to control the arm (or intake, lift, etc.)
+
     private CRServo leftIntakeServo = null;
     private CRServo rightIntakeServo = null;
-    private CRServo windmillServo = null;
+ //   private CRServo windmillServo = null;
+
+ //   private CRServo turretServo = null;
 
     /*
      * These two variables are used to control the velocity of the launcher motor.
@@ -52,11 +56,11 @@ public class BioBuzzStarterbotTeleop extends OpMode {
      * in the launch() function to only run the windmill servo when the motor is spinning fast
      * enough to make a successful throw.
      */
-    public final int LAUNCHER_TARGET_VELOCITY = 1530;
-    public final int LAUNCHER_MIN_VELOCITY = 1510;
+    public final int LAUNCHER_TARGET_VELOCITY = 1420;
+    public final int LAUNCHER_MIN_VELOCITY = 1400;
 
-    public final int LAUNCHER_TARGET_NECTAR_VELOCITY = 1530;
-    public final int LAUNCHER_MIN_NECTAR_VELOCITY = 1510;
+    public final int LAUNCHER_TARGET_NECTAR_VELOCITY = 1420;
+    public final int LAUNCHER_MIN_NECTAR_VELOCITY = 1400;
 
     /*
      * These two variables store the power we need to apply to the motors. In other cases, we may
@@ -84,9 +88,17 @@ public class BioBuzzStarterbotTeleop extends OpMode {
         rightDrive = hardwareMap.get(DcMotor.class, "right_drive");
         intake = hardwareMap.get(DcMotor.class, "intake");
         launcher = hardwareMap.get(DcMotorEx.class, "launcher");
-        windmillServo = hardwareMap.get(CRServo.class, "windmill");
+//        windmillServo = hardwareMap.get(CRServo.class, "windmill");
         leftIntakeServo = hardwareMap.get(CRServo.class, "left_intake_servo");
         rightIntakeServo = hardwareMap.get(CRServo.class, "right_intake_servo");
+
+        noodlemotor = hardwareMap.get(DcMotor.class, "windmill");
+        noodlemotor.setDirection(DcMotor.Direction.FORWARD);
+        noodlemotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);  // hold position when power is 0
+        noodlemotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
+//        turretServo = hardwareMap.get(CRServo.class, "turret");
+
 
         /*
          * To drive forward, most robots need the motor on one side to be reversed,
@@ -123,14 +135,15 @@ public class BioBuzzStarterbotTeleop extends OpMode {
          */
         leftIntakeServo.setPower(0);
         rightIntakeServo.setPower(0);
-        windmillServo.setPower(0);
+//        turretServo.setPower(0);
+//        windmillServo.setPower(0);
 
         /*
          * Much like our drivetrain motors, we set the right intake servo to reverse so that both
          * servos work to pull elements into the intake.
          */
         rightIntakeServo.setDirection(DcMotorSimple.Direction.REVERSE);
-        windmillServo.setDirection(DcMotorSimple.Direction.REVERSE);
+ //       windmillServo.setDirection(DcMotorSimple.Direction.REVERSE);
 
         /*
          * Tell the driver that initialization is complete.
@@ -180,7 +193,7 @@ public class BioBuzzStarterbotTeleop extends OpMode {
          * allow us to avoid setting the same motors/servos power more than once per loop. That can
          * create erratic behavior.
          */
-        intakePower = gamepad1.right_trigger - gamepad1.left_trigger;
+        intakePower = gamepad1.left_trigger - gamepad1.right_trigger;
 
         /*
          * The launch() function handles setting motor velocity, and running the windmill servo
@@ -204,6 +217,11 @@ public class BioBuzzStarterbotTeleop extends OpMode {
          */
         telemetry.addData("Motors", "left (%.2f), right (%.2f)", leftPower, rightPower);
         telemetry.addLine();
+
+        // TEMPORARY noodle motor test - remove when done
+        if (gamepad1.a) {
+            noodlemotor.setPower(1);
+        }
 
     }
 
@@ -251,14 +269,14 @@ public class BioBuzzStarterbotTeleop extends OpMode {
          * inside the hopper.
          */
         if (gamepad1.right_bumper && launcher.getVelocity() > LAUNCHER_MIN_VELOCITY) {
-            windmillServo.setPower(1);
+            noodlemotor.setPower(1);
             intakePower += 0.5;
         }
         else if (gamepad1.left_bumper && launcher.getVelocity() > LAUNCHER_MIN_NECTAR_VELOCITY) {
-            windmillServo.setPower(1);
+            noodlemotor.setPower(1);
             intakePower += 0.5;
         } else {
-            windmillServo.setPower(0);
+            noodlemotor.setPower(0);
         }
     }
 
